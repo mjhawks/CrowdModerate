@@ -2,3 +2,9 @@ name: CrowdModerate
 version: '1.0-SNAPSHOT'
 main: me.nuttist.crowdModerate.core.CrowdModerate
 api-version: '1.21'
+load: STARTUP
+description: This plugin acts as a first response to moderation and relies on server member reports
+author: Nuts
+commands:
+  report:
+    description: A command for all players to report bad actors

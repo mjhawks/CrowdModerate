@@ -1,5 +1,7 @@
 package me.nuttist.crowdModerate.core;
 
+import me.nuttist.crowdModerate.commands.report;
+import me.nuttist.crowdModerate.commands.reportTabCompleter;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.slf4j.LoggerFactory;
@@ -13,8 +15,13 @@ public final class CrowdModerate extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         // Plugin startup logic
-
+        loadCommands();
         getServer().getPluginManager().registerEvents(this,this);
+    }
+
+    private void loadCommands(){
+        getCommand("report").setExecutor(new report(this));
+        getCommand("report").setTabCompleter(new reportTabCompleter());
     }
 
     @Override
